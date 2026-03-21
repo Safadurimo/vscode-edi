@@ -1,0 +1,108 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "EDI X12",
+  "scopeName": "source.edi",
+  "patterns": [
+    {
+      "include": "#segment"
+    }
+  ],
+  "repository": {
+    "segment": {
+      "patterns": [
+        {
+          "comment": "ISA (Interchange Control Header) segment",
+          "name": "meta.segment.isa.edi",
+          "match": "(ISA)(\\*)([^*]*)(\\*)([^*]*)(\\*)([^*]*)(\\*)([^*]*)(\\*)([^*]*)(\\*)([^*]*)(\\*)([^*]*)(\\*)([^*]*)(\\*)([^*]*)(\\*)([^*]*)(\\*)([^*]*)(\\*)([^*]*)(\\*)([^*]*)(\\*)([^*]*)(\\*)([^~]*)([~]?)",
+          "captures": {
+            "1": { "name": "keyword.control.segment-id.isa.edi" },
+            "2": { "name": "punctuation.separator.element.edi" },
+            "4": { "name": "punctuation.separator.element.edi" },
+            "6": { "name": "punctuation.separator.element.edi" },
+            "8": { "name": "punctuation.separator.element.edi" },
+            "10": { "name": "punctuation.separator.element.edi" },
+            "12": { "name": "punctuation.separator.element.edi" },
+            "14": { "name": "punctuation.separator.element.edi" },
+            "16": { "name": "punctuation.separator.element.edi" },
+            "18": { "name": "punctuation.separator.element.edi" },
+            "20": { "name": "punctuation.separator.element.edi" },
+            "22": { "name": "punctuation.separator.element.edi" },
+            "24": { "name": "punctuation.separator.element.edi" },
+            "26": { "name": "punctuation.separator.element.edi" },
+            "28": { "name": "punctuation.separator.element.edi" },
+            "30": { "name": "punctuation.terminator.segment.edi" }
+          }
+        },
+        {
+          "comment": "IEA (Interchange Control Trailer) segment",
+          "name": "meta.segment.iea.edi",
+          "match": "(IEA)((?:\\*[^*~]*)*?)([~]?)",
+          "captures": {
+            "1": { "name": "keyword.control.segment-id.iea.edi" },
+            "3": { "name": "punctuation.terminator.segment.edi" }
+          }
+        },
+        {
+          "comment": "GS (Functional Group Header) segment",
+          "name": "meta.segment.gs.edi",
+          "match": "(GS)((?:\\*[^*~]*)*?)([~]?)",
+          "captures": {
+            "1": { "name": "keyword.control.segment-id.gs.edi" },
+            "3": { "name": "punctuation.terminator.segment.edi" }
+          }
+        },
+        {
+          "comment": "GE (Functional Group Trailer) segment",
+          "name": "meta.segment.ge.edi",
+          "match": "(GE)((?:\\*[^*~]*)*?)([~]?)",
+          "captures": {
+            "1": { "name": "keyword.control.segment-id.ge.edi" },
+            "3": { "name": "punctuation.terminator.segment.edi" }
+          }
+        },
+        {
+          "comment": "ST (Transaction Set Header) segment",
+          "name": "meta.segment.st.edi",
+          "match": "(ST)((?:\\*[^*~]*)*?)([~]?)",
+          "captures": {
+            "1": { "name": "keyword.control.segment-id.st.edi" },
+            "3": { "name": "punctuation.terminator.segment.edi" }
+          }
+        },
+        {
+          "comment": "SE (Transaction Set Trailer) segment",
+          "name": "meta.segment.se.edi",
+          "match": "(SE)((?:\\*[^*~]*)*?)([~]?)",
+          "captures": {
+            "1": { "name": "keyword.control.segment-id.se.edi" },
+            "3": { "name": "punctuation.terminator.segment.edi" }
+          }
+        },
+        {
+          "comment": "Generic EDI segment",
+          "name": "meta.segment.edi",
+          "match": "([A-Z][A-Z0-9]{1,2})((?:\\*[^*~]*)*?)([~]?)",
+          "captures": {
+            "1": { "name": "entity.name.tag.segment-id.edi" },
+            "3": { "name": "punctuation.terminator.segment.edi" }
+          }
+        },
+        {
+          "comment": "Element separator",
+          "name": "punctuation.separator.element.edi",
+          "match": "\\*"
+        },
+        {
+          "comment": "Sub-element separator",
+          "name": "punctuation.separator.sub-element.edi",
+          "match": ":"
+        },
+        {
+          "comment": "Segment terminator",
+          "name": "punctuation.terminator.segment.edi",
+          "match": "~"
+        }
+      ]
+    }
+  }
+}
