@@ -35,7 +35,7 @@ export class RuleStore implements vscode.Disposable {
 	}
 
 	private folders(): vscode.Uri[] {
-		const configured = vscode.workspace.getConfiguration('vscode-edi').get<string>('regelwerk', '').trim();
+		const configured = vscode.workspace.getConfiguration('edifact-energy').get<string>('regelwerk', '').trim();
 		if (!configured) {
 			return [];
 		}

@@ -61,7 +61,7 @@ export class EdiStore {
 
 	/** Alle EDI-Dateien des Arbeitsbereichs sowie geöffnete EDI-Dokumente. */
 	async findFiles(): Promise<vscode.Uri[]> {
-		const pattern = vscode.workspace.getConfiguration('vscode-edi').get<string>('dateimuster', '**/*.{edi,edifact,txt}');
+		const pattern = vscode.workspace.getConfiguration('edifact-energy').get<string>('dateimuster', '**/*.{edi,edifact,txt}');
 		const candidates = await vscode.workspace.findFiles(pattern, '**/{node_modules,.git}/**');
 		const found = new Map<string, vscode.Uri>();
 		for (const uri of candidates) {

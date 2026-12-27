@@ -1,4 +1,4 @@
-# Anforderungen: VS-Code-Erweiterung für EDI@Energy
+# Anforderungen: VS-Code-Erweiterung „EDIFACT Energy“
 
 Stand: 27.12.2026 · Version 0.0.1
 

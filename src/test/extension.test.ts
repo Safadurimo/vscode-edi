@@ -18,7 +18,7 @@ suite('Erweiterung in VS Code', function () {
 	this.timeout(10000);
 
 	const setRules = (folder: string | undefined) =>
-		vscode.workspace.getConfiguration('vscode-edi').update('regelwerk', folder, vscode.ConfigurationTarget.Global);
+		vscode.workspace.getConfiguration('edifact-energy').update('regelwerk', folder, vscode.ConfigurationTarget.Global);
 	// Unabhängig davon, ob unter examples/regelwerk echte BDEW-Dateien liegen.
 	suiteSetup(() => setRules(path.join(__dirname, '../../src/test/regelwerk')));
 	suiteTeardown(() => setRules(undefined));
@@ -78,9 +78,9 @@ suite('Erweiterung in VS Code', function () {
 	});
 
 	test('Dokumentstruktur folgt aktivem Editor und Cursor', async () => {
-		const extension = vscode.extensions.all.find(e => e.packageJSON.name === 'vscode-edi')!;
+		const extension = vscode.extensions.all.find(e => e.packageJSON.name === 'edifact-energy')!;
 		const { structureView: view } = await extension.activate() as { structureView: vscode.TreeView<TreeNode> };
-		await vscode.commands.executeCommand('vscode-edi.struktur.focus');
+		await vscode.commands.executeCommand('edifact-energy.struktur.focus');
 		await waitFor(() => view.visible);
 
 		await vscode.window.showTextDocument(example('utilmd-fehlerhaft.edi'));
@@ -106,7 +106,7 @@ suite('Erweiterung in VS Code', function () {
 	});
 
 	test('Prüfergebnis trennt EDIFACT, MIG und AHB', async () => {
-		const extension = vscode.extensions.all.find(e => e.packageJSON.name === 'vscode-edi')!;
+		const extension = vscode.extensions.all.find(e => e.packageJSON.name === 'edifact-energy')!;
 		const { results } = await extension.activate() as { results: EdiResultsProvider };
 		// Je ein Fehler: Zähler im UNZ (EDIFACT), Menge ohne Zahl (MIG), LOC fehlt (AHB).
 		const document = await vscode.workspace.openTextDocument({
@@ -151,7 +151,7 @@ suite('Erweiterung in VS Code', function () {
 	});
 
 	test('Kommando "Alle Dateien prüfen" läuft durch', async () => {
-		await vscode.commands.executeCommand('vscode-edi.allePruefen');
+		await vscode.commands.executeCommand('edifact-energy.allePruefen');
 		assert.ok(vscode.languages.getDiagnostics(example('utilmd-fehlerhaft.edi')).length > 0);
 	});
 });

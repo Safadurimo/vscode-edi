@@ -1,10 +1,10 @@
-# EDI@Energy Viewer
+# EDIFACT Energy
 
 VS-Code-Erweiterung, die EDI@Energy-Nachrichten (EDIFACT) als Baum anzeigt und gegen EDIFACT-Syntax, MIG und AHB prüft.
 
 ## Funktionen
 
-- **Baum:** Das Symbol „EDI@Energy“ in der Seitenleiste listet alle EDI-Dateien des Arbeitsbereichs. Jede Datei lässt sich bis zur einzelnen Komponente aufklappen; ein Klick markiert die Stelle im Text.
+- **Baum:** Das Symbol „EDIFACT Energy“ in der Seitenleiste listet alle EDI-Dateien des Arbeitsbereichs. Jede Datei lässt sich bis zur einzelnen Komponente aufklappen; ein Klick markiert die Stelle im Text.
 - **Dokumentstruktur:** Die zweite Ansicht zeigt den Baum der gerade geöffneten Datei und markiert das Segment an der Cursorposition.
 - **Prüfung:** Geöffnete Dateien werden laufend geprüft. Die Ansicht „Prüfergebnis“ trennt EDIFACT-, MIG- und AHB-Fehler; im Panel „Probleme“ steht die Stufe als Quelle am Befund.
 - **Darstellung:** Syntaxhervorhebung, Gliederung und deutsche Segmentbezeichnungen.
@@ -31,8 +31,8 @@ Bedingte AHB-Angaben wie „Muss [3]“ wertet die Erweiterung nicht aus. „Kei
 
 ## Einstellungen
 
-- `vscode-edi.dateimuster`: welche Dateien der Baum durchsucht (Standard: `**/*.{edi,edifact,txt}`)
-- `vscode-edi.regelwerk`: Ordner mit den MIG- und AHB-Dateien, absolut oder relativ zum Arbeitsbereich (Standard: `regelwerk`)
+- `edifact-energy.dateimuster`: welche Dateien der Baum durchsucht (Standard: `**/*.{edi,edifact,txt}`)
+- `edifact-energy.regelwerk`: Ordner mit den MIG- und AHB-Dateien, absolut oder relativ zum Arbeitsbereich (Standard: `regelwerk`)
 
 ## Entwicklung
 
@@ -42,3 +42,7 @@ npm test
 ```
 
 `F5` startet die Erweiterung in einem neuen Fenster mit den Dateien aus `examples/`. Alle Anforderungen stehen in `docs/ANFORDERUNGEN.md`.
+
+## Lizenz
+
+MIT, siehe Datei `LICENSE`. Die MIG- und AHB-Dateien des BDEW fallen nicht darunter und sind nicht enthalten.

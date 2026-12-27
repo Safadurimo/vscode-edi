@@ -17,7 +17,7 @@ export class EdiStructureView implements vscode.Disposable {
 
 	constructor(store: EdiStore) {
 		this.tree = new EdiTreeProvider(store, async () => this.uri ? documentNodes(await store.get(this.uri)) : [], true);
-		const view = vscode.window.createTreeView('vscode-edi.struktur', { treeDataProvider: this.tree, showCollapseAll: true });
+		const view = vscode.window.createTreeView('edifact-energy.struktur', { treeDataProvider: this.tree, showCollapseAll: true });
 		this.view = view;
 
 		let latest = 0;

@@ -74,7 +74,7 @@ export function activate(context: vscode.ExtensionContext) {
 			canSelectFolders: true, canSelectFiles: false, title: 'Ordner mit den MIG- und AHB-Dateien (BDEW-XML)', openLabel: 'Als Regelwerk verwenden',
 		}) ?? [];
 		if (folder) {
-			await vscode.workspace.getConfiguration('vscode-edi').update('regelwerk', folder.fsPath, vscode.ConfigurationTarget.Global);
+			await vscode.workspace.getConfiguration('edifact-energy').update('regelwerk', folder.fsPath, vscode.ConfigurationTarget.Global);
 		}
 	};
 	const watcher = vscode.workspace.createFileSystemWatcher('**/*.{edi,edifact,txt}');
@@ -85,7 +85,7 @@ export function activate(context: vscode.ExtensionContext) {
 		rules.onDidChange(() => debounce('regelwerk', () => void diagnostics.recheck())),
 		diagnostics.onDidChange(() => results.refresh()),
 		structure.onDidChangeDocument(() => results.refresh()),
-		vscode.window.registerTreeDataProvider('vscode-edi.ergebnis', results),
+		vscode.window.registerTreeDataProvider('edifact-energy.ergebnis', results),
 		structure,
 		watcher,
 		watcher.onDidCreate(refreshTree),
@@ -95,7 +95,7 @@ export function activate(context: vscode.ExtensionContext) {
 			diagnostics.clear(uri);
 			refreshTree();
 		}),
-		vscode.window.createTreeView('vscode-edi.dateien', { treeDataProvider: tree, showCollapseAll: true }),
+		vscode.window.createTreeView('edifact-energy.dateien', { treeDataProvider: tree, showCollapseAll: true }),
 		vscode.languages.registerDocumentSymbolProvider('edifact', new EdiSymbolProvider(store), { label: 'EDI' }),
 		vscode.workspace.onDidOpenTextDocument(onOpen),
 		vscode.workspace.onDidChangeTextDocument(({ document }) => {
@@ -118,17 +118,17 @@ export function activate(context: vscode.ExtensionContext) {
 			}
 		}),
 		vscode.workspace.onDidChangeConfiguration(event => {
-			if (event.affectsConfiguration('vscode-edi.regelwerk')) {
+			if (event.affectsConfiguration('edifact-energy.regelwerk')) {
 				rules.reload();
 			}
-			if (event.affectsConfiguration('vscode-edi.dateimuster')) {
+			if (event.affectsConfiguration('edifact-energy.dateimuster')) {
 				refreshTree();
 			}
 		}),
-		vscode.commands.registerCommand('vscode-edi.pruefen', checkFile),
-		vscode.commands.registerCommand('vscode-edi.allePruefen', checkAll),
-		vscode.commands.registerCommand('vscode-edi.regelwerkWaehlen', chooseRules),
-		vscode.commands.registerCommand('vscode-edi.aktualisieren', () => {
+		vscode.commands.registerCommand('edifact-energy.pruefen', checkFile),
+		vscode.commands.registerCommand('edifact-energy.allePruefen', checkAll),
+		vscode.commands.registerCommand('edifact-energy.regelwerkWaehlen', chooseRules),
+		vscode.commands.registerCommand('edifact-energy.aktualisieren', () => {
 			store.invalidate();
 			rules.reload();
 			refreshTrees();
