@@ -180,7 +180,8 @@
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src",
-    "test": "vscode-test"
+    "test": "vscode-test",
+    "paket": "npx --yes @vscode/vsce package --pre-release --readme-path MARKETPLACE.md"
   },
   "devDependencies": {
     "@types/vscode": "^1.110.0",
