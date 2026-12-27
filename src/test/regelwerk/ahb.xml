@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Erfundenes, stark verkürztes Regelwerk nur für die Tests. -->
+<AHB Versionsnummer="1" Veroeffentlichungsdatum="01.01.2026" Author="Test">
+  <AWF Pruefidentifikator="25001" Beschreibung="Test A">
+    <M_UTILTS>
+      <S_UNH Name="Kopf" AHB_Status="Muss">
+        <D_0062 Name="Referenz" AHB_Status="X"/>
+        <C_S009 Name="Kennung">
+          <D_0065 Name="Typ"><Code AHB_Status="X">UTILTS</Code></D_0065>
+          <D_0052 Name="Version"><Code AHB_Status="X">D</Code></D_0052>
+          <D_0054 Name="Freigabe"><Code AHB_Status="X">18A</Code></D_0054>
+          <D_0051 Name="Organisation"><Code AHB_Status="X">UN</Code></D_0051>
+          <D_0057 Name="Anwendungscode"><Code AHB_Status="X">T1</Code></D_0057>
+        </C_S009>
+      </S_UNH>
+      <S_BGM Name="Beginn" AHB_Status="Muss">
+        <C_C002 Name="Dokumentenname"><D_1001 Name="Dokumentenname, Code"><Code AHB_Status="X">Z36</Code></D_1001></C_C002>
+        <C_C106 Name="Identifikation"><D_1004 Name="Dokumentennummer" AHB_Status="X"/></C_C106>
+      </S_BGM>
+      <G_SG2 Name="Absender" AHB_Status="Muss">
+        <S_NAD Name="Absender" AHB_Status="Muss"><D_3035 Name="Qualifier"><Code AHB_Status="X">MS</Code></D_3035><C_C082 Name="Beteiligter"><D_3039 Name="MP-ID" AHB_Status="X [1]"/><D_3055 Name="Stelle"><Code AHB_Status="X">293</Code></D_3055></C_C082></S_NAD>
+        <G_SG2 Name="Empfänger" AHB_Status="Muss"><S_NAD Name="Empfänger" AHB_Status="Muss"><D_3035 Name="Qualifier"><Code AHB_Status="X">MR</Code></D_3035><C_C082 Name="Beteiligter"><D_3039 Name="MP-ID" AHB_Status="X [1]"/><D_3055 Name="Stelle"><Code AHB_Status="X">293</Code></D_3055></C_C082></S_NAD></G_SG2>
+        <G_SG5 Name="Vorgang" AHB_Status="Muss">
+          <S_IDE Name="Vorgang" AHB_Status="Muss"><D_7495 Name="Qualifier"><Code AHB_Status="X">24</Code></D_7495><C_C206 Name="Nummer"><D_7402 Name="Vorgangsnummer" AHB_Status="X"/></C_C206></S_IDE>
+          <S_LOC Name="Meldepunkt" AHB_Status="Muss"><D_3227 Name="Qualifier"><Code AHB_Status="X">172</Code></D_3227><C_C517 Name="Ort"><D_3225 Name="Identifikator" AHB_Status="X [950]"/></C_C517></S_LOC>
+          <S_STS Name="Status" AHB_Status="Muss [2]"><C_C601 Name="Kategorie"><D_9015 Name="Kategorie, Code"><Code AHB_Status="X">Z23</Code></D_9015></C_C601><C_C555 Name="Statuswert"><D_4405 Name="Status, Code"><Code AHB_Status="X">Z33</Code></D_4405></C_C555></S_STS>
+          <G_SG6 Name="Prüfidentifikator" AHB_Status="Muss"><S_RFF Name="Prüfidentifikator" AHB_Status="Muss"><C_C506 Name="Referenz"><D_1153 Name="Qualifier"><Code AHB_Status="X">Z13</Code></D_1153><D_1154 Name="Prüfidentifikator"><Code AHB_Status="X">25001</Code></D_1154></C_C506></S_RFF></G_SG6>
+          <G_SG8 Name="Rechenschritt" AHB_Status="Muss [3]"><S_SEQ Name="Rechenschritt" AHB_Status="Muss"><D_1229 Name="Handlung"><Code AHB_Status="X">Z37</Code></D_1229></S_SEQ><S_QTY Name="Menge" AHB_Status="Muss"><C_C186 Name="Mengenangabe"><D_6063 Name="Qualifier"><Code AHB_Status="X">220</Code></D_6063><D_6060 Name="Menge" AHB_Status="X [912]"/></C_C186></S_QTY></G_SG8>
+        </G_SG5>
+      </G_SG2>
+      <S_UNT Name="Ende" AHB_Status="Muss"><D_0074 Name="Anzahl" AHB_Status="X"/><D_0062 Name="Referenz" AHB_Status="X"/></S_UNT>
+    </M_UTILTS>
+  </AWF>
+  <AWF Pruefidentifikator="25002" Beschreibung="Test B">
+    <M_UTILTS>
+      <S_UNH Name="Kopf" AHB_Status="Muss">
+        <D_0062 Name="Referenz" AHB_Status="X"/>
+        <C_S009 Name="Kennung">
+          <D_0065 Name="Typ"><Code AHB_Status="X">UTILTS</Code></D_0065>
+          <D_0052 Name="Version"><Code AHB_Status="X">D</Code></D_0052>
+          <D_0054 Name="Freigabe"><Code AHB_Status="X">18A</Code></D_0054>
+          <D_0051 Name="Organisation"><Code AHB_Status="X">UN</Code></D_0051>
+          <D_0057 Name="Anwendungscode"><Code AHB_Status="X">T1</Code></D_0057>
+        </C_S009>
+      </S_UNH>
+      <S_BGM Name="Beginn" AHB_Status="Muss">
+        <C_C002 Name="Dokumentenname"><D_1001 Name="Dokumentenname, Code"><Code AHB_Status="X">Z37</Code></D_1001></C_C002>
+        <C_C106 Name="Identifikation"><D_1004 Name="Dokumentennummer" AHB_Status="X"/></C_C106>
+      </S_BGM>
+      <G_SG2 Name="Absender" AHB_Status="Muss">
+        <S_NAD Name="Absender" AHB_Status="Muss"><D_3035 Name="Qualifier"><Code AHB_Status="X">MS</Code></D_3035><C_C082 Name="Beteiligter"><D_3039 Name="MP-ID" AHB_Status="X [1]"/><D_3055 Name="Stelle"><Code AHB_Status="X">293</Code></D_3055></C_C082></S_NAD>
+        <G_SG2 Name="Empfänger" AHB_Status="Muss"><S_NAD Name="Empfänger" AHB_Status="Muss"><D_3035 Name="Qualifier"><Code AHB_Status="X">MR</Code></D_3035><C_C082 Name="Beteiligter"><D_3039 Name="MP-ID" AHB_Status="X [1]"/><D_3055 Name="Stelle"><Code AHB_Status="X">293</Code></D_3055></C_C082></S_NAD></G_SG2>
+        <G_SG5 Name="Vorgang" AHB_Status="Muss">
+          <S_IDE Name="Vorgang" AHB_Status="Muss"><D_7495 Name="Qualifier"><Code AHB_Status="X">24</Code></D_7495><C_C206 Name="Nummer"><D_7402 Name="Vorgangsnummer" AHB_Status="X"/></C_C206></S_IDE>
+          <S_STS Name="Status" AHB_Status="Muss"><C_C601 Name="Kategorie"><D_9015 Name="Kategorie, Code"><Code AHB_Status="X">Z23</Code></D_9015></C_C601><C_C555 Name="Statuswert"><D_4405 Name="Status, Code"><Code AHB_Status="X">Z33</Code></D_4405></C_C555></S_STS>
+          <G_SG6 Name="Prüfidentifikator" AHB_Status="Muss"><S_RFF Name="Prüfidentifikator" AHB_Status="Muss"><C_C506 Name="Referenz"><D_1153 Name="Qualifier"><Code AHB_Status="X">Z13</Code></D_1153><D_1154 Name="Prüfidentifikator"><Code AHB_Status="X">25002</Code></D_1154></C_C506></S_RFF></G_SG6>
+
+        </G_SG5>
+      </G_SG2>
+      <S_UNT Name="Ende" AHB_Status="Muss"><D_0074 Name="Anzahl" AHB_Status="X"/><D_0062 Name="Referenz" AHB_Status="X"/></S_UNT>
+    </M_UTILTS>
+  </AWF>
+  <Bedingungen><Bedingung Nummer="[2]">Wenn &lt;Testbedingung&gt; erfüllt</Bedingung></Bedingungen>
+</AHB>

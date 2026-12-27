@@ -1,0 +1,185 @@
+{
+  "name": "vscode-edi",
+  "displayName": "EDI@Energy Viewer",
+  "publisher": "undefinned_publisher",
+  "description": "Zeigt EDI@Energy-Nachrichten (EDIFACT) als Baum an und prüft sie gegen EDIFACT-Syntax, MIG und AHB.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:plaintext"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscode-edi.pruefen",
+        "title": "Edi: Datei prüfen",
+        "icon": "$(check)"
+      },
+      {
+        "command": "vscode-edi.allePruefen",
+        "title": "Edi: Alle Dateien prüfen",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "vscode-edi.aktualisieren",
+        "title": "Edi: Baum aktualisieren",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "vscode-edi.regelwerkWaehlen",
+        "title": "Edi: Regelwerk-Ordner wählen (MIG/AHB)",
+        "icon": "$(book)"
+      }
+    ],
+    "languages": [
+      {
+        "id": "edifact",
+        "aliases": [
+          "EDIFACT",
+          "edifact"
+        ],
+        "extensions": [
+          ".edi",
+          ".edifact"
+        ],
+        "firstLine": "^(UNA[^A-Za-z0-9]{6}|UNB\\+)",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "edifact",
+        "scopeName": "source.edifact",
+        "path": "./syntaxes/edifact.tmLanguage.json"
+      }
+    ],
+    "configurationDefaults": {
+      "[edifact]": {
+        "files.encoding": "iso88591",
+        "editor.wordWrap": "on"
+      }
+    },
+    "configuration": {
+      "title": "EDI@Energy Viewer",
+      "properties": {
+        "vscode-edi.dateimuster": {
+          "type": "string",
+          "default": "**/*.{edi,edifact,txt}",
+          "description": "Glob-Muster für die Dateien im EDI-Baum. Dateien ohne die Endung .edi oder .edifact erscheinen nur, wenn ihr Inhalt mit UNA oder UNB beginnt."
+        },
+        "vscode-edi.regelwerk": {
+          "type": "string",
+          "default": "regelwerk",
+          "description": "Ordner mit den MIG- und AHB-Dateien des BDEW im XML-Format, absolut oder relativ zum Arbeitsbereich. Unterordner werden einbezogen. Ohne passende Dateien entfallen die MIG- und die AHB-Prüfung."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vscode-edi",
+          "title": "EDI@Energy",
+          "icon": "images/edi.svg"
+        }
+      ]
+    },
+    "views": {
+      "vscode-edi": [
+        {
+          "id": "vscode-edi.dateien",
+          "name": "EDI-Dateien"
+        },
+        {
+          "id": "vscode-edi.struktur",
+          "name": "Dokumentstruktur"
+        },
+        {
+          "id": "vscode-edi.ergebnis",
+          "name": "Prüfergebnis"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "vscode-edi.dateien",
+        "contents": "Keine EDI-Dateien gefunden.\nÖffne einen Ordner mit .edi-, .edifact- oder .txt-Dateien.\n[Ordner öffnen](command:vscode.openFolder)"
+      },
+      {
+        "view": "vscode-edi.struktur",
+        "contents": "Öffne eine EDI-Datei, um ihre Struktur zu sehen."
+      },
+      {
+        "view": "vscode-edi.ergebnis",
+        "contents": "Öffne eine EDI-Datei, um das Prüfergebnis zu sehen."
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "vscode-edi.allePruefen",
+          "when": "view == vscode-edi.dateien",
+          "group": "navigation@1"
+        },
+        {
+          "command": "vscode-edi.aktualisieren",
+          "when": "view == vscode-edi.dateien",
+          "group": "navigation@2"
+        },
+        {
+          "command": "vscode-edi.pruefen",
+          "when": "view == vscode-edi.struktur",
+          "group": "navigation@1"
+        },
+        {
+          "command": "vscode-edi.pruefen",
+          "when": "view == vscode-edi.ergebnis",
+          "group": "navigation@1"
+        },
+        {
+          "command": "vscode-edi.regelwerkWaehlen",
+          "when": "view == vscode-edi.ergebnis",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "vscode-edi.pruefen",
+          "when": "view == vscode-edi.dateien && viewItem == datei",
+          "group": "inline"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "vscode-edi.pruefen",
+          "when": "editorLangId == edifact",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.110.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}

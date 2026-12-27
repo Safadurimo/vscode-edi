@@ -1,0 +1,53 @@
+{
+  "scopeName": "source.edifact",
+  "name": "EDIFACT",
+  "patterns": [
+    {
+      "match": "^\\s*(UNA)(.{6})",
+      "captures": {
+        "1": {
+          "name": "keyword.control.edifact"
+        },
+        "2": {
+          "name": "punctuation.definition.edifact"
+        }
+      }
+    },
+    {
+      "match": "(?:^|(?<=(?<!\\?)'))\\s*(UN[BHTZSGE])(?=[+'])",
+      "captures": {
+        "1": {
+          "name": "keyword.control.edifact"
+        }
+      }
+    },
+    {
+      "match": "(?:^|(?<=(?<!\\?)'))\\s*([A-Z][A-Z0-9]{2})(?=[+'])",
+      "captures": {
+        "1": {
+          "name": "entity.name.tag.edifact"
+        }
+      }
+    },
+    {
+      "name": "constant.character.escape.edifact",
+      "match": "\\?."
+    },
+    {
+      "name": "punctuation.terminator.edifact",
+      "match": "'"
+    },
+    {
+      "name": "punctuation.separator.edifact",
+      "match": "[+:]"
+    },
+    {
+      "name": "constant.numeric.edifact",
+      "match": "(?<=[+:])-?\\d+(\\.\\d+)?(?=[+:'])"
+    },
+    {
+      "name": "string.unquoted.edifact",
+      "match": "[^+:'?\\r\\n]+"
+    }
+  ]
+}

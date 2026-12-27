@@ -1,0 +1,7 @@
+out
+dist
+node_modules
+.vscode-test/
+*.vsix
+# BDEW-Dateien (MIG/AHB) nicht mit veröffentlichen
+/examples/regelwerk/

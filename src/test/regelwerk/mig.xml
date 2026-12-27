@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Erfundenes, stark verkürztes Regelwerk nur für die Tests. Aufbau wie in den BDEW-Dateien,
+     einschließlich der dort vorkommenden Verschachtelung von SG2 und SG5 in SG2. -->
+<M_UTILTS Versionsnummer="T1" Veroeffentlichungsdatum="01.01.2026" Author="Test">
+  <S_UNH Name="Kopf" Counter="0010" Level="0" MaxRep_Specification="1" Status_Specification="M">
+    <D_0062 Name="Referenz" Status_Specification="M" Format_Specification="an..14"/>
+    <C_S009 Name="Kennung" Status_Specification="M">
+      <D_0065 Name="Typ" Status_Specification="M" Format_Specification="an..6"><Code Name="UTILTS">UTILTS</Code></D_0065>
+      <D_0052 Name="Version" Status_Specification="M" Format_Specification="an..3"><Code Name="D">D</Code></D_0052>
+      <D_0054 Name="Freigabe" Status_Specification="M" Format_Specification="an..3"><Code Name="18A">18A</Code></D_0054>
+      <D_0051 Name="Organisation" Status_Specification="M" Format_Specification="an..2"><Code Name="UN">UN</Code></D_0051>
+      <D_0057 Name="Anwendungscode" Status_Specification="R" Format_Specification="an..6"><Code Name="T1">T1</Code></D_0057>
+    </C_S009>
+  </S_UNH>
+  <S_BGM Name="Beginn" Counter="0020" Level="0" MaxRep_Specification="1" Status_Specification="M">
+    <C_C002 Name="Dokumentenname" Status_Specification="R">
+      <D_1001 Name="Dokumentenname, Code" Status_Specification="R" Format_Specification="an..3"><Code Name="A">Z36</Code><Code Name="B">Z37</Code></D_1001>
+    </C_C002>
+    <C_C106 Name="Identifikation" Status_Specification="R"><D_1004 Name="Dokumentennummer" Status_Specification="R" Format_Specification="an..10"/></C_C106>
+  </S_BGM>
+  <G_SG2 Name="Absender" Counter="0090" Level="1" MaxRep_Specification="1" Status_Specification="R">
+    <S_NAD Name="Absender" Counter="0100" Level="1" MaxRep_Specification="1" Status_Specification="M">
+      <D_3035 Name="Qualifier" Status_Specification="M" Format_Specification="an..3"><Code Name="Absender">MS</Code></D_3035>
+      <C_C082 Name="Beteiligter" Status_Specification="R">
+        <D_3039 Name="MP-ID" Status_Specification="M" Format_Specification="n13"/>
+        <D_1131 Name="Codeliste" Status_Specification="N" Format_Specification="an..17"/>
+        <D_3055 Name="Stelle" Status_Specification="R" Format_Specification="an..3"><Code Name="BDEW">293</Code></D_3055>
+      </C_C082>
+    </S_NAD>
+    <G_SG2 Name="Empfänger" Counter="0090" Level="1" MaxRep_Specification="1" Status_Specification="R">
+      <S_NAD Name="Empfänger" Counter="0100" Level="1" MaxRep_Specification="1" Status_Specification="M">
+        <D_3035 Name="Qualifier" Status_Specification="M" Format_Specification="an..3"><Code Name="Empfänger">MR</Code></D_3035>
+        <C_C082 Name="Beteiligter" Status_Specification="R">
+          <D_3039 Name="MP-ID" Status_Specification="M" Format_Specification="n13"/>
+          <D_1131 Name="Codeliste" Status_Specification="N" Format_Specification="an..17"/>
+          <D_3055 Name="Stelle" Status_Specification="R" Format_Specification="an..3"><Code Name="BDEW">293</Code></D_3055>
+        </C_C082>
+      </S_NAD>
+    </G_SG2>
+    <G_SG5 Name="Vorgang" Counter="0200" Level="1" MaxRep_Specification="99999" Status_Specification="R">
+      <S_IDE Name="Vorgang" Counter="0210" Level="1" MaxRep_Specification="1" Status_Specification="M">
+        <D_7495 Name="Qualifier" Status_Specification="M" Format_Specification="an..3"><Code Name="Transaktion">24</Code></D_7495>
+        <C_C206 Name="Nummer" Status_Specification="R"><D_7402 Name="Vorgangsnummer" Status_Specification="M" Format_Specification="an..35"/></C_C206>
+      </S_IDE>
+      <S_LOC Name="Meldepunkt" Counter="0220" Level="2" MaxRep_Specification="1" Status_Specification="D">
+        <D_3227 Name="Qualifier" Status_Specification="M" Format_Specification="an..3"><Code Name="Meldepunkt">172</Code></D_3227>
+        <C_C517 Name="Ort" Status_Specification="R"><D_3225 Name="Identifikator" Status_Specification="R" Format_Specification="an..35"/></C_C517>
+      </S_LOC>
+      <S_STS Name="Status" Counter="0300" Level="2" MaxRep_Specification="1" Status_Specification="D">
+        <C_C601 Name="Kategorie" Status_Specification="R"><D_9015 Name="Kategorie, Code" Status_Specification="M" Format_Specification="an..3"><Code Name="Status">Z23</Code></D_9015></C_C601>
+        <C_C555 Name="Statuswert" Status_Specification="R"><D_4405 Name="Status, Code" Status_Specification="M" Format_Specification="an..3"><Code Name="Ja">Z33</Code><Code Name="Nein">Z34</Code></D_4405></C_C555>
+      </S_STS>
+      <G_SG6 Name="Prüfidentifikator" Counter="0340" Level="2" MaxRep_Specification="1" Status_Specification="R">
+        <S_RFF Name="Prüfidentifikator" Counter="0350" Level="2" MaxRep_Specification="1" Status_Specification="M">
+          <C_C506 Name="Referenz" Status_Specification="M">
+            <D_1153 Name="Qualifier" Status_Specification="M" Format_Specification="an..3"><Code Name="PI">Z13</Code></D_1153>
+            <D_1154 Name="Prüfidentifikator" Status_Specification="R" Format_Specification="an..5"/>
+          </C_C506>
+        </S_RFF>
+      </G_SG6>
+      <G_SG8 Name="Rechenschritt" Counter="0400" Level="2" MaxRep_Specification="99999" Status_Specification="D">
+        <S_SEQ Name="Rechenschritt" Counter="0410" Level="2" MaxRep_Specification="1" Status_Specification="M">
+          <D_1229 Name="Handlung" Status_Specification="R" Format_Specification="an..3"><Code Name="Rechenschritt">Z37</Code></D_1229>
+        </S_SEQ>
+        <S_QTY Name="Menge" Counter="0420" Level="3" MaxRep_Specification="1" Status_Specification="R">
+          <C_C186 Name="Mengenangabe" Status_Specification="M">
+            <D_6063 Name="Qualifier" Status_Specification="M" Format_Specification="an..3"><Code Name="Menge">220</Code></D_6063>
+            <D_6060 Name="Menge" Status_Specification="M" Format_Specification="n..5"/>
+          </C_C186>
+        </S_QTY>
+      </G_SG8>
+    </G_SG5>
+  </G_SG2>
+  <S_UNT Name="Ende" Counter="0640" Level="0" MaxRep_Specification="1" Status_Specification="M">
+    <D_0074 Name="Anzahl" Status_Specification="M" Format_Specification="n..6"/>
+    <D_0062 Name="Referenz" Status_Specification="M" Format_Specification="an..14"/>
+  </S_UNT>
+</M_UTILTS>
