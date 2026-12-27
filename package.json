@@ -3,6 +3,14 @@
   "displayName": "EDIFACT Energy",
   "publisher": "MartinBoeschen",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Safadurimo/vscode-edi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Safadurimo/vscode-edi/issues"
+  },
+  "homepage": "https://github.com/Safadurimo/vscode-edi#readme",
   "description": "EDIFACT-Nachrichten der deutschen Energiewirtschaft in VS Code: Baumansicht und Syntaxprüfung, mit eigenen BDEW-XML-Dateien auch Prüfungen gegen MIG und AHB (ohne AHB-Bedingungen).",
   "icon": "images/icon.png",
   "version": "0.0.1",
