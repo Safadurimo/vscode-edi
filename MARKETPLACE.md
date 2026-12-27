@@ -2,6 +2,8 @@
 
 VS-Code-Erweiterung, die EDI@Energy-Nachrichten (EDIFACT) als Baum anzeigt und gegen EDIFACT-Syntax, MIG und AHB prüft.
 
+Inoffizielle Erweiterung, kein Angebot des BDEW.
+
 ## Funktionen
 
 - **Baum:** Das Symbol „EDIFACT Energy“ in der Seitenleiste listet alle EDI-Dateien des Arbeitsbereichs. Jede Datei lässt sich bis zur einzelnen Komponente aufklappen; ein Klick markiert die Stelle im Text.

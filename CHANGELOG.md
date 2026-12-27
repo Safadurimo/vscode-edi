@@ -8,3 +8,4 @@
 - Prüfung gegen MIG und AHB aus BDEW-XML-Dateien
 - Ansicht „Prüfergebnis“, getrennt nach EDIFACT, MIG und AHB
 - Erweiterung in „EDIFACT Energy“ umbenannt; Einstellungen und Kommandos beginnen jetzt mit `edifact-energy`
+- Neues Logo und Symbol in der Seitenleiste
