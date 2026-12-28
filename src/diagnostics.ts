@@ -18,8 +18,6 @@ export interface LocatedFinding extends Finding {
 export class EdiDiagnostics implements vscode.Disposable {
 	private readonly collection = vscode.languages.createDiagnosticCollection('edifact');
 	private readonly findings = new Map<string, LocatedFinding[]>();
-	private readonly changed = new vscode.EventEmitter<vscode.Uri>();
-	readonly onDidChange = this.changed.event;
 
 	constructor(private readonly store: EdiStore, private readonly rules: RuleStore) { }
 
@@ -33,7 +31,6 @@ export class EdiDiagnostics implements vscode.Disposable {
 			diagnostic.code = finding.code;
 			return diagnostic;
 		}));
-		this.changed.fire(uri);
 		return findings;
 	}
 
@@ -56,12 +53,10 @@ export class EdiDiagnostics implements vscode.Disposable {
 	clear(uri: vscode.Uri): void {
 		this.findings.delete(uri.toString());
 		this.collection.delete(uri);
-		this.changed.fire(uri);
 	}
 
 	dispose(): void {
 		this.collection.dispose();
-		this.changed.dispose();
 	}
 }
 

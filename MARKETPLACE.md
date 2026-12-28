@@ -1,39 +1,32 @@
 # EDIFACT Energy
 
-VS-Code-Erweiterung, die EDI@Energy-Nachrichten (EDIFACT) als Baum anzeigt und gegen EDIFACT-Syntax, MIG und AHB prüft.
+VS-Code-Erweiterung, die EDI@Energy-Nachrichten (EDIFACT) übersichtlich gliedert und gegen EDIFACT-Syntax, MIG und AHB prüft. Sie nutzt dafür die gewohnten Ansichten von VS Code.
 
 Inoffizielle Erweiterung, kein Angebot des BDEW.
 
 ## Funktionen
 
-- **Baum:** Das Symbol „EDIFACT Energy“ in der Seitenleiste listet alle EDI-Dateien des Arbeitsbereichs. Jede Datei lässt sich bis zur einzelnen Komponente aufklappen; ein Klick markiert die Stelle im Text.
-- **Dokumentstruktur:** Die zweite Ansicht zeigt den Baum der gerade geöffneten Datei und markiert das Segment an der Cursorposition.
-- **Prüfung:** Geöffnete Dateien werden laufend geprüft. Die Ansicht „Prüfergebnis“ trennt EDIFACT-, MIG- und AHB-Fehler; im Panel „Probleme“ steht die Stufe als Quelle am Befund.
-- **Darstellung:** Syntaxhervorhebung, Gliederung und deutsche Segmentbezeichnungen.
+- **Gliederung (Outline):** zeigt die geöffnete Nachricht als Baum, von der Übertragungsdatei über Nachrichten und Segmente bis zur einzelnen Komponente. Ein Klick springt zur Stelle im Text.
+- **Probleme:** Geöffnete Dateien werden automatisch geprüft, auch beim Tippen. Als Quelle steht am Befund EDIFACT, MIG oder AHB; danach lässt sich auch filtern.
+- **Ganzer Ordner:** „EDIFACT Energy: Alle Dateien prüfen“ in der Befehlspalette prüft alle EDI-Dateien des Arbeitsbereichs.
+- **Lesbarkeit:** Syntaxhervorhebung und deutsche Bezeichnungen für Segmente und Nachrichtentypen.
+
+Tipp: Im Menü „…“ der Gliederung lässt sich einschalten, dass sie dem Cursor folgt („Follow Cursor“).
 
 ## Regelwerk für MIG und AHB
 
 Die Erweiterung liest die MIG- und AHB-Dateien des BDEW im XML-Format. Sie werden nicht mitgeliefert.
 
 1. MIG- und AHB-Dateien in einen Ordner legen, Unterordner sind erlaubt.
-2. Den Ordner mit „Edi: Regelwerk-Ordner wählen“ einstellen. Ohne Einstellung gilt `regelwerk` im Arbeitsbereich.
+2. Den Pfad in der Einstellung `edifact-energy.regelwerk` eintragen. Ohne Eintrag gilt der Ordner `regelwerk` im Arbeitsbereich.
 
 Welche Datei gilt, ergibt sich aus Nachrichtentyp und Version im UNH. Für die AHB-Prüfung wird auch die passende MIG benötigt. Fehlen Dateien, meldet ein Hinweis die übersprungene Prüfung.
 
 Bedingte AHB-Angaben wie „Muss [3]“ wertet die Erweiterung nicht aus. „Keine Fehler“ heißt deshalb nicht, dass die Nachricht vollständig AHB-konform ist.
 
-## Kommandos
-
-| Kommando | Wirkung |
-| --- | --- |
-| Edi: Datei prüfen | prüft die aktuelle Datei |
-| Edi: Alle Dateien prüfen | prüft alle EDI-Dateien des Arbeitsbereichs |
-| Edi: Regelwerk-Ordner wählen | stellt den Ordner mit den MIG- und AHB-Dateien ein |
-| Edi: Baum aktualisieren | liest alle Dateien und das Regelwerk neu ein |
-
 ## Einstellungen
 
-- `edifact-energy.dateimuster`: welche Dateien der Baum durchsucht (Standard: `**/*.{edi,edifact,txt}`)
+- `edifact-energy.dateimuster`: welche Dateien „Alle Dateien prüfen“ einbezieht (Standard: `**/*.{edi,edifact,txt}`)
 - `edifact-energy.regelwerk`: Ordner mit den MIG- und AHB-Dateien, absolut oder relativ zum Arbeitsbereich (Standard: `regelwerk`)
 
 ## Weitere Werkzeuge für EDI@Energy

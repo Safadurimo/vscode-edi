@@ -18,7 +18,7 @@ export class RuleStore implements vscode.Disposable {
 		return this.book ??= this.load();
 	}
 
-	/** Nach geänderter Einstellung oder auf Wunsch neu einlesen. */
+	/** Nach geänderter Einstellung neu einlesen. */
 	reload(): void {
 		this.watch();
 		this.invalidate();

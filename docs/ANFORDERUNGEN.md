@@ -1,6 +1,6 @@
 # Anforderungen: VS-Code-Erweiterung „EDIFACT Energy“
 
-Stand: 27.12.2026 · Version 0.0.1
+Stand: 28.12.2026 · Version 0.0.2
 
 ## 1. Ziel
 
@@ -11,7 +11,7 @@ Die Erweiterung zeigt EDI@Energy-Nachrichten (EDIFACT-Dateien der deutschen Ener
 | Nr. | Anforderung | Umgesetzt durch |
 | --- | --- | --- |
 | A1 | EDI@Energy-Dokumente darstellen | F1 bis F4 |
-| A2 | Dateien in einem Baum darstellen | F5 bis F9, F19 |
+| A2 | Dateien in einem Baum darstellen | F5 bis F9 |
 | A3 | Syntaxcheck durchführen | F10 bis F18 |
 | A4 | Anforderungen strukturiert in einer Datei festhalten | dieses Dokument |
 | A5 | Probleme nach EDIFACT-, MIG- und AHB-Fehlern trennen | F20 bis F27 |
@@ -19,7 +19,8 @@ Die Erweiterung zeigt EDI@Energy-Nachrichten (EDIFACT-Dateien der deutschen Ener
 ### Annahmen
 
 - **„Dokumente“ sind die ausgetauschten EDIFACT-Nachrichten**, nicht die auf edi-energy.de veröffentlichten PDF-Dokumente (MIG, AHB).
-- **„Baum“ umfasst Dateiliste und Dateiinhalt:** Jede Datei lässt sich bis zur einzelnen Komponente aufklappen.
+- **„Baum“ umfasst Dateiliste und Dateiinhalt:** Die Dateiliste liefert der Explorer, den Inhalt die Gliederung.
+- **Standardansichten statt eigener Ansichten** (Entscheidung vom 28.12.2026): Explorer, Gliederung und „Probleme“ reichen aus. Die eigenen Ansichten aus 0.0.1 (F19, F21) entfallen.
 - **„Syntaxcheck“ meint die formale EDIFACT-Prüfung.** Die Prüfung gegen MIG und AHB kam mit A5 hinzu.
 
 ## 3. Funktionale Anforderungen
@@ -37,19 +38,19 @@ Die Erweiterung zeigt EDI@Energy-Nachrichten (EDIFACT-Dateien der deutschen Ener
 
 | Nr. | Anforderung | Status |
 | --- | --- | --- |
-| F5 | Eine eigene Ansicht in der Seitenleiste listet alle EDI-Dateien des Arbeitsbereichs. | umgesetzt |
-| F6 | Ebenen: Datei, Übertragungsdatei (UNB), Nachricht (UNH), Segmente (verschachtelt), Datenelement, Komponente. | umgesetzt |
-| F7 | Ein Klick auf einen Knoten öffnet die Datei und markiert die Stelle im Text. | umgesetzt |
-| F8 | Der Baum folgt Änderungen im Editor und auf der Festplatte. | umgesetzt |
-| F9 | Dieselbe Struktur steht in Gliederung (Outline) und Breadcrumbs bereit. | umgesetzt |
-| F19 | Eine zweite Ansicht „Dokumentstruktur“ zeigt den Baum des aktiven EDI-Dokuments. Sie wechselt mit dem Editor und markiert das Segment an der Cursorposition. | umgesetzt |
+| F5 | Die Dateien erscheinen im Explorer von VS Code. Geprüfte Dateien mit Fehlern oder Warnungen sind dort eingefärbt. | umgesetzt |
+| F6 | Die Gliederung (Outline) zeigt die Ebenen Übertragungsdatei (UNB), Nachricht (UNH), Segmente (verschachtelt), Datenelement, Komponente. Ab 5.000 Segmenten endet sie beim Segment, damit VS Code flüssig bleibt. | umgesetzt |
+| F7 | Ein Klick in der Gliederung springt zur Stelle im Text. | umgesetzt |
+| F8 | Die Gliederung folgt Änderungen im Editor. | umgesetzt |
+| F9 | Dieselbe Struktur steht in Breadcrumbs und „Gehe zu Symbol“ bereit. | umgesetzt |
+| F19 | Eigene Ansicht „Dokumentstruktur“ | entfallen mit 0.0.2, ersetzt durch F6 |
 
 ### 3.3 Syntaxprüfung
 
 | Nr. | Anforderung | Status |
 | --- | --- | --- |
 | F10 | Geöffnete Dateien werden automatisch geprüft, auch während der Eingabe. Befunde erscheinen im Panel „Probleme“. | umgesetzt |
-| F11 | Kommandos prüfen die aktuelle Datei oder alle Dateien des Arbeitsbereichs. | umgesetzt |
+| F11 | Ein Kommando prüft alle Dateien des Arbeitsbereichs. Für einzelne Dateien genügt die automatische Prüfung (F10). | umgesetzt |
 | F12 | **Trennzeichen:** UNA ist vollständig und eindeutig; abweichende Trennzeichen werden berücksichtigt. | umgesetzt |
 | F13 | **Segmente:** Segmentende vorhanden, Bezeichner gültig, Segment nicht leer. | umgesetzt |
 | F14 | **Umschlag:** UNB/UNZ und UNH/UNT sind paarweise vorhanden, keine Segmente außerhalb einer Nachricht. | umgesetzt |
@@ -69,7 +70,7 @@ Die Erweiterung zeigt EDI@Energy-Nachrichten (EDIFACT-Dateien der deutschen Ener
 | Nr. | Anforderung | Status |
 | --- | --- | --- |
 | F20 | Jeder Befund gehört zu genau einer Stufe. Sie steht im Panel „Probleme“ als Quelle. | umgesetzt |
-| F21 | Die Ansicht „Prüfergebnis“ zeigt die Befunde des aktiven Dokuments getrennt nach den drei Stufen, jeweils mit Anzahl. | umgesetzt |
+| F21 | Eigene Ansicht „Prüfergebnis“ | entfallen mit 0.0.2, ersetzt durch F20 |
 | F22 | MIG- und AHB-Dateien werden aus einem einstellbaren Ordner gelesen und anhand von Nachrichtentyp und Version im UNH (DE 0065, DE 0057) zugeordnet. Bei mehreren Fassungen gilt die mit dem neuesten Veröffentlichungsdatum. | umgesetzt |
 | F23 | **MIG:** Segmente und Gruppen sind vorgesehen, vollständig, in der richtigen Reihenfolge und nicht zu oft vorhanden. | umgesetzt |
 | F24 | **MIG:** Angaben sind vorhanden bzw. zulässig und entsprechen Format und Codeliste. | umgesetzt |
@@ -96,7 +97,7 @@ Nicht enthalten:
 - AHB-Prüfung von Nachrichten mit mehreren verschiedenen Prüfidentifikatoren
 - Mitlieferung der MIG- und AHB-Dateien; sie sind vom Anwender bereitzustellen
 - Prüfung des Zeichenvorrats, der Feldlängen und der Prüfziffern (z. B. MaLo-ID)
-- Anzeige von Segmentgruppennummern; die Verschachtelung im Baum ist vereinfacht und versionsunabhängig
+- Anzeige von Segmentgruppennummern; die Verschachtelung in der Gliederung ist vereinfacht und versionsunabhängig
 - Anzeige der PDF-Dokumente von edi-energy.de
 - Bearbeiten und Formatieren von Nachrichten (Formatieren: siehe B16)
 - Erzeugen von Nachrichten; geplant mit B19 bis B22
@@ -109,12 +110,11 @@ Priorität: **hoch** = als Nächstes, **mittel** = danach, **niedrig** = Idee. S
 
 | Nr. | Eintrag | Priorität | Status |
 | --- | --- | --- | --- |
-| B1 | Neues Logo und Symbol in der Seitenleiste | hoch | erledigt |
+| B1 | Neues Logo | hoch | erledigt |
 | B2 | Marketplace-Beschreibung (`MARKETPLACE.md`) von der GitHub-README trennen | hoch | erledigt |
-| B3 | Suchbegriffe (`keywords`) in `package.json` ergänzen | hoch | offen |
-| B4 | Änderungsprotokoll nach Versionen aufteilen | hoch | offen |
-| B5 | Kurzer englischer Absatz in der Marketplace-Beschreibung | mittel | offen |
-| B6 | Screenshots von Baum und Prüfergebnis in der Marketplace-Beschreibung | mittel | offen |
+| B3 | Suchbegriffe (`keywords`) in `package.json` ergänzen | hoch | erledigt |
+| B4 | Änderungsprotokoll nach Versionen aufteilen | hoch | erledigt |
+| B6 | Screenshots von Gliederung und Problemen in der Marketplace-Beschreibung | mittel | offen, verschoben auf 0.0.3 |
 
 ### 6.2 Absicherung
 

@@ -2,8 +2,6 @@ import * as assert from 'assert';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { EdiStore } from '../document';
-import { EdiResultsProvider } from '../resultsView';
-import { EdiTreeProvider, TreeNode, documentNodes } from '../tree';
 
 const example = (name: string) => vscode.Uri.joinPath(vscode.workspace.workspaceFolders![0].uri, name);
 
@@ -48,66 +46,20 @@ suite('Erweiterung in VS Code', function () {
 		await waitFor(() => !codes().includes('segmentende-fehlt'));
 	});
 
-	test('Baum: Datei > Übertragungsdatei > Nachricht > Segment > Element', async () => {
-		const store = new EdiStore();
-		const tree = new EdiTreeProvider(store, async () => (await store.findFiles()).map(uri => ({ type: 'file', uri })));
-		const files = await tree.getChildren();
-		assert.ok(files.length >= 2);
-		let node: TreeNode = files.find(f => f.type === 'file' && f.uri.path.endsWith('mscons-gueltig.edi'))!;
-		const labels: string[] = [];
-		for (const label of ['Übertragungsdatei', 'MSCONS', 'BGM', 'Element 2']) {
-			const children: TreeNode[] = await tree.getChildren(node);
-			node = children.find(c => String(tree.getTreeItem(c).label).startsWith(label))!;
-			assert.ok(node, label);
-			labels.push(String(tree.getTreeItem(node).description));
+	test('Gliederung reicht bis zur Komponente', async () => {
+		const { uri } = await vscode.workspace.openTextDocument(example('mscons-gueltig.edi'));
+		let symbols = await vscode.commands.executeCommand<vscode.DocumentSymbol[]>('vscode.executeDocumentSymbolProvider', uri);
+		const details: string[] = [];
+		for (const label of ['Übertragungsdatei', 'UNB', 'Element 2', 'Komponente 2']) {
+			const symbol = symbols.find(s => s.name.startsWith(label))!;
+			assert.ok(symbol, label);
+			details.push(symbol.detail);
+			symbols = symbol.children;
 		}
-		assert.strictEqual(labels.at(-1), 'MSG0001');
+		assert.strictEqual(details[3], details[2].split(' : ')[1]);
 	});
 
-	test('findet das Segment an jeder Textposition', async () => {
-		const store = new EdiStore();
-		const document = await store.get(example('mscons-gueltig.edi'));
-		const tree = new EdiTreeProvider(store, async () => documentNodes(document));
-		for (const segment of document.parsed.segments) {
-			for (const offset of [segment.start, segment.end]) {
-				const found = await tree.findAt(offset);
-				assert.ok(found?.type === 'edi' && found.node.kind === 'segment');
-				assert.strictEqual(found.node.segment, segment);
-			}
-		}
-	});
-
-	test('Dokumentstruktur folgt aktivem Editor und Cursor', async () => {
-		const extension = vscode.extensions.all.find(e => e.packageJSON.name === 'edifact-energy')!;
-		const { structureView: view } = await extension.activate() as { structureView: vscode.TreeView<TreeNode> };
-		await vscode.commands.executeCommand('edifact-energy.struktur.focus');
-		await waitFor(() => view.visible);
-
-		await vscode.window.showTextDocument(example('utilmd-fehlerhaft.edi'));
-		await waitFor(() => view.description === 'utilmd-fehlerhaft.edi');
-		await vscode.window.showTextDocument(example('mscons-gueltig.edi'));
-		await waitFor(() => view.description === 'mscons-gueltig.edi');
-
-		const selectedTag = () => {
-			const [item] = view.selection;
-			return item?.type === 'edi' && item.node.kind === 'segment' ? item.node.segment.tag : undefined;
-		};
-		// cursorMove zählt als Tastatureingabe: UNA, UNB, UNH, BGM.
-		await vscode.commands.executeCommand('cursorTop');
-		await vscode.commands.executeCommand('cursorMove', { to: 'down', by: 'line', value: 3 });
-		await waitFor(() => selectedTag() === 'BGM');
-		// QTY liegt fünf Ebenen tief und war noch nicht aufgeklappt.
-		await vscode.commands.executeCommand('cursorMove', { to: 'down', by: 'line', value: 14 });
-		await waitFor(() => selectedTag() === 'QTY');
-
-		const other = await vscode.workspace.openTextDocument({ content: 'kein EDI' });
-		await vscode.window.showTextDocument(other);
-		await waitFor(() => view.description === undefined);
-	});
-
-	test('Prüfergebnis trennt EDIFACT, MIG und AHB', async () => {
-		const extension = vscode.extensions.all.find(e => e.packageJSON.name === 'edifact-energy')!;
-		const { results } = await extension.activate() as { results: EdiResultsProvider };
+	test('Probleme nennen die Stufe EDIFACT, MIG und AHB', async () => {
 		// Je ein Fehler: Zähler im UNZ (EDIFACT), Menge ohne Zahl (MIG), LOC fehlt (AHB).
 		const document = await vscode.workspace.openTextDocument({
 			language: 'edifact',
@@ -123,9 +75,6 @@ suite('Erweiterung in VS Code', function () {
 			vscode.languages.getDiagnostics(document.uri).map(d => `${d.source} ${d.code}`).sort(),
 			['AHB segment-fehlt', 'EDIFACT zaehler', 'MIG format'],
 		);
-		const categories = results.getChildren();
-		assert.deepStrictEqual(categories.map(c => results.getTreeItem(c)).map(i => `${i.label}: ${i.description}`), ['EDIFACT: 1 Fehler', 'MIG: 1 Fehler', 'AHB: 1 Fehler']);
-		assert.deepStrictEqual(categories.map(c => results.getChildren(c).length), [1, 1, 1]);
 
 		// Ohne Regelwerk entfallen MIG- und AHB-Befunde, der EDIFACT-Befund bleibt.
 		await setRules('gibt-es-nicht');
@@ -153,5 +102,13 @@ suite('Erweiterung in VS Code', function () {
 	test('Kommando "Alle Dateien prüfen" läuft durch', async () => {
 		await vscode.commands.executeCommand('edifact-energy.allePruefen');
 		assert.ok(vscode.languages.getDiagnostics(example('utilmd-fehlerhaft.edi')).length > 0);
+	});
+
+	test('Kommandos aus package.json sind registriert, und nur diese', async () => {
+		const extension = vscode.extensions.getExtension('MartinBoeschen.edifact-energy')!;
+		await extension.activate();
+		const declared = (extension.packageJSON.contributes.commands as { command: string }[]).map(c => c.command);
+		const registered = (await vscode.commands.getCommands(true)).filter(c => /^edifact-energy\.[^.]+$/.test(c));
+		assert.deepStrictEqual(registered.sort(), declared.sort());
 	});
 });

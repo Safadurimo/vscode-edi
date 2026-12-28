@@ -39,12 +39,8 @@ export class EdiDocument {
 export class EdiStore {
 	private readonly cache = new Map<string, EdiDocument>();
 
-	invalidate(uri?: vscode.Uri): void {
-		if (uri) {
-			this.cache.delete(uri.toString());
-		} else {
-			this.cache.clear();
-		}
+	invalidate(uri: vscode.Uri): void {
+		this.cache.delete(uri.toString());
 	}
 
 	async get(uri: vscode.Uri): Promise<EdiDocument> {

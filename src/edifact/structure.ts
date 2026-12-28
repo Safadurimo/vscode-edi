@@ -1,4 +1,4 @@
-// Baut aus der flachen Segmentliste die Hierarchie für Baum und Gliederung.
+// Baut aus der flachen Segmentliste die Hierarchie für die Gliederung.
 
 import { Segment, valueOf } from './parser';
 

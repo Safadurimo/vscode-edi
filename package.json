@@ -11,15 +11,27 @@
     "url": "https://github.com/Safadurimo/vscode-edi/issues"
   },
   "homepage": "https://github.com/Safadurimo/vscode-edi#readme",
-  "description": "EDIFACT-Nachrichten der deutschen Energiewirtschaft in VS Code: Baumansicht und Syntaxprüfung, mit eigenen BDEW-XML-Dateien auch Prüfungen gegen MIG und AHB (ohne AHB-Bedingungen).",
+  "description": "EDIFACT-Nachrichten der deutschen Energiewirtschaft in VS Code: Gliederung und Syntaxprüfung, mit eigenen BDEW-XML-Dateien auch Prüfungen gegen MIG und AHB (ohne AHB-Bedingungen).",
   "icon": "images/icon.png",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "engines": {
     "vscode": "^1.110.0"
   },
   "categories": [
     "Programming Languages",
     "Linters"
+  ],
+  "keywords": [
+    "edifact",
+    "edi@energy",
+    "bdew",
+    "marktkommunikation",
+    "mako",
+    "energiewirtschaft",
+    "utilmd",
+    "mscons",
+    "mig",
+    "ahb"
   ],
   "activationEvents": [
     "onLanguage:plaintext"
@@ -28,24 +40,9 @@
   "contributes": {
     "commands": [
       {
-        "command": "edifact-energy.pruefen",
-        "title": "Edi: Datei prüfen",
-        "icon": "$(check)"
-      },
-      {
         "command": "edifact-energy.allePruefen",
-        "title": "Edi: Alle Dateien prüfen",
-        "icon": "$(checklist)"
-      },
-      {
-        "command": "edifact-energy.aktualisieren",
-        "title": "Edi: Baum aktualisieren",
-        "icon": "$(refresh)"
-      },
-      {
-        "command": "edifact-energy.regelwerkWaehlen",
-        "title": "Edi: Regelwerk-Ordner wählen (MIG/AHB)",
-        "icon": "$(book)"
+        "category": "EDIFACT Energy",
+        "title": "Alle Dateien prüfen"
       }
     ],
     "languages": [
@@ -82,7 +79,7 @@
         "edifact-energy.dateimuster": {
           "type": "string",
           "default": "**/*.{edi,edifact,txt}",
-          "description": "Glob-Muster für die Dateien im EDI-Baum. Dateien ohne die Endung .edi oder .edifact erscheinen nur, wenn ihr Inhalt mit UNA oder UNB beginnt."
+          "description": "Glob-Muster für das Kommando „Alle Dateien prüfen“. Dateien ohne die Endung .edi oder .edifact werden nur geprüft, wenn ihr Inhalt mit UNA oder UNB beginnt."
         },
         "edifact-energy.regelwerk": {
           "type": "string",
@@ -90,88 +87,6 @@
           "description": "Ordner mit den MIG- und AHB-Dateien des BDEW im XML-Format, absolut oder relativ zum Arbeitsbereich. Unterordner werden einbezogen. Ohne passende Dateien entfallen die MIG- und die AHB-Prüfung."
         }
       }
-    },
-    "viewsContainers": {
-      "activitybar": [
-        {
-          "id": "edifact-energy",
-          "title": "EDIFACT Energy",
-          "icon": "images/edi.svg"
-        }
-      ]
-    },
-    "views": {
-      "edifact-energy": [
-        {
-          "id": "edifact-energy.dateien",
-          "name": "EDI-Dateien"
-        },
-        {
-          "id": "edifact-energy.struktur",
-          "name": "Dokumentstruktur"
-        },
-        {
-          "id": "edifact-energy.ergebnis",
-          "name": "Prüfergebnis"
-        }
-      ]
-    },
-    "viewsWelcome": [
-      {
-        "view": "edifact-energy.dateien",
-        "contents": "Keine EDI-Dateien gefunden.\nÖffne einen Ordner mit .edi-, .edifact- oder .txt-Dateien.\n[Ordner öffnen](command:vscode.openFolder)"
-      },
-      {
-        "view": "edifact-energy.struktur",
-        "contents": "Öffne eine EDI-Datei, um ihre Struktur zu sehen."
-      },
-      {
-        "view": "edifact-energy.ergebnis",
-        "contents": "Öffne eine EDI-Datei, um das Prüfergebnis zu sehen."
-      }
-    ],
-    "menus": {
-      "view/title": [
-        {
-          "command": "edifact-energy.allePruefen",
-          "when": "view == edifact-energy.dateien",
-          "group": "navigation@1"
-        },
-        {
-          "command": "edifact-energy.aktualisieren",
-          "when": "view == edifact-energy.dateien",
-          "group": "navigation@2"
-        },
-        {
-          "command": "edifact-energy.pruefen",
-          "when": "view == edifact-energy.struktur",
-          "group": "navigation@1"
-        },
-        {
-          "command": "edifact-energy.pruefen",
-          "when": "view == edifact-energy.ergebnis",
-          "group": "navigation@1"
-        },
-        {
-          "command": "edifact-energy.regelwerkWaehlen",
-          "when": "view == edifact-energy.ergebnis",
-          "group": "navigation@2"
-        }
-      ],
-      "view/item/context": [
-        {
-          "command": "edifact-energy.pruefen",
-          "when": "view == edifact-energy.dateien && viewItem == datei",
-          "group": "inline"
-        }
-      ],
-      "editor/title": [
-        {
-          "command": "edifact-energy.pruefen",
-          "when": "editorLangId == edifact",
-          "group": "navigation"
-        }
-      ]
     }
   },
   "scripts": {

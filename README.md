@@ -1,9 +1,9 @@
 # EDIFACT Energy
 
-Quellcode der VS-Code-Erweiterung „EDIFACT Energy“. Sie zeigt EDI@Energy-Nachrichten (EDIFACT) als Baum an und prüft sie gegen EDIFACT-Syntax, MIG und AHB.
+Quellcode der VS-Code-Erweiterung „EDIFACT Energy“. Sie zeigt EDI@Energy-Nachrichten (EDIFACT) gegliedert an und prüft sie gegen EDIFACT-Syntax, MIG und AHB.
 
 - **Installieren:** [EDIFACT Energy im Marketplace](https://marketplace.visualstudio.com/items?itemName=MartinBoeschen.edifact-energy)
-- **Bedienung, Kommandos und Einstellungen:** [MARKETPLACE.md](MARKETPLACE.md)
+- **Bedienung und Einstellungen:** [MARKETPLACE.md](MARKETPLACE.md)
 - **Anforderungen:** [docs/ANFORDERUNGEN.md](docs/ANFORDERUNGEN.md)
 - **Fehler melden:** [Issues](https://github.com/Safadurimo/vscode-edi/issues)
 
@@ -19,7 +19,7 @@ npm test
 | Ordner | Inhalt |
 | --- | --- |
 | `src/edifact/` | Parser, Prüfungen und Regelwerk, unabhängig von VS Code |
-| `src/` | Ansichten, Kommandos und Diagnosen in VS Code |
+| `src/` | Anbindung an VS Code: Gliederung, Probleme, Kommando |
 | `src/test/` | Tests |
 | `examples/` | Beispielnachrichten |
 
